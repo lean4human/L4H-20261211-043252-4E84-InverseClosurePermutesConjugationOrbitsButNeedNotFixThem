@@ -1,3 +1,19 @@
+# Inverse-closure permutes conjugation orbits but need not fix them
+
+## Original statement
+
+Let $X$ be a nonempty subset of a finite group $G$, closed under conjugation by $H=\langle X\rangle$, and let orbits mean $H$-conjugation orbits in $X$. (i) $X$ is inverse-closed ($x^{-1}\in X$ for all $x\in X$) if and only if inversion permutes the orbits, i.e. $O^{-1}=\{x^{-1}:x\in O\}$ is again an orbit for each orbit $O$. (ii) Inverse-closure does not imply that every $x\in X$ is $H$-conjugate to $x^{-1}$ (witness: $X=H=C_3$).
+
+## Source or original work
+
+The cited manuscript, version 2.
+
+## Definitions and assumptions
+
+$X$ nonempty and closed under $H$-conjugation, $G$ finite.
+
+[Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
+
 # Lean4Human Proof Workspace
 
 **English** · [简体中文](#简体中文)
