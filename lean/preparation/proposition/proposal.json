@@ -1,0 +1,76 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $X$ be a nonempty subset of a finite group $G$, closed under conjugation by $H=\\langle X\\rangle$, and let orbits mean $H$-conjugation orbits in $X$. (i) $X$ is inverse-closed ($x^{-1}\\in X$ for all $x\\in X$) if and only if inversion permutes the orbits, i.e. $O^{-1}=\\{x^{-1}:x\\in O\\}$ is again an orbit for each orbit $O$. (ii) Inverse-closure does not imply that every $x\\in X$ is $H$-conjugate to $x^{-1}$ (witness: $X=H=C_3$).",
+      "id": "curated-target",
+      "lean_fragment": "import Mathlib\n\n/-- Setting of note.tex §1: `X` is closed under conjugation by `H = ⟨X⟩`. -/\ndef wpConjClosed {G : Type} [Group G] (X : Set G) : Prop :=\n  ∀ h ∈ Subgroup.closure X, ∀ x ∈ X, h * x * h⁻¹ ∈ X\n\n/-- The `H`-conjugation orbit of `x` inside `X`. -/\ndef wpOrb {G : Type} [Group G] (X : Set G) (x : G) : Set G :=\n  {y | y ∈ X ∧ ∃ h ∈ Subgroup.closure X, y = h * x * h⁻¹}\n\n/-- Corollary 3 (note.tex `cor:inverseclosure`): a conjugation subquandle is\ninverse-closed iff inversion maps each conjugation orbit onto a conjugation\norbit; and inverse-closure does not force every `x ∈ X` to be `H`-conjugate\nto `x⁻¹` (correcting the orbitwise assertion of Ta's Remark 2.14). -/\ndef wishpool_target_prop : Prop :=\n  (∀ (G : Type) [Group G] [Finite G] (X : Set G),\n      X.Nonempty → wpConjClosed X →\n        ((∀ x ∈ X, x⁻¹ ∈ X) ↔\n          ∀ x ∈ X, ∃ y ∈ X, (fun g => g⁻¹) '' wpOrb X x = wpOrb X y)) ∧\n  ¬ (∀ (G : Type) [Group G] [Finite G] (X : Set G),\n      X.Nonempty → wpConjClosed X → (∀ x ∈ X, x⁻¹ ∈ X) →\n        ∀ x ∈ X, ∃ h ∈ Subgroup.closure X, x⁻¹ = h * x * h⁻¹)\n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-f8bdd9a59099a731662a7a9cbc94bf2912b1e0ce",
+  "reading": {
+    "en": {
+      "contribution": "Part (i) uses only the fact that inverting the conjugate of an element by a group element gives the conjugate of the inverse of that element by the same group element, so inversion sends orbits to orbits. In the cyclic group of order 3 all elements are central, so every orbit is a singleton and an element that differs from its inverse is not conjugate to it, although the cyclic group of order 3 is inverse-closed.",
+      "credit": "Haobo Ma and Wenlin Zhang, correcting Ta's Remark 2.14 (arXiv:2505.08090v5).",
+      "motivation": "Ta's Remark 2.14 (v5, p. 6) asserts that every element of the subset is conjugate to its inverse. In the equality case of the criterion inversion fixes each orbit, so it matters to separate this from mere inverse-closure.",
+      "statement": "Let $X$ be a nonempty subset of a finite group $G$, closed under conjugation by $H=\\langle X\\rangle$, and let orbits mean $H$-conjugation orbits in $X$. (i) $X$ is inverse-closed ($x^{-1}\\in X$ for all $x\\in X$) if and only if inversion permutes the orbits, i.e. $O^{-1}=\\{x^{-1}:x\\in O\\}$ is again an orbit for each orbit $O$. (ii) Inverse-closure does not imply that every $x\\in X$ is $H$-conjugate to $x^{-1}$ (witness: $X=H=C_3$).",
+      "title": "Inverse-closure permutes conjugation orbits but need not fix them"
+    },
+    "zh": {
+      "contribution": "(i) 只用到一个事实:一个元素经某个群元共轭后再取逆,等于该元素的逆元经同一群元共轭,故取逆把轨道映为轨道。在 3 阶循环群中元素都是中心元,每个轨道是单点,与自身逆元不同的元素不与其逆元共轭,但 3 阶循环群对取逆封闭。",
+      "credit": "Haobo Ma 与 Wenlin Zhang,更正 Ta 的注 2.14(arXiv:2505.08090v5)。",
+      "motivation": "Ta 的注 2.14(v5,第 6 页)断言该子集中每个元素都与其逆元共轭。在判别准则的取等情形中取逆固定每个轨道,因此需要把它与单纯的取逆封闭区分开。",
+      "statement": "设 $X$ 是有限群 $G$ 的非空子集,对 $H=\\langle X\\rangle$ 的共轭封闭,轨道指 $X$ 中的 $H$-共轭轨道。(i) $X$ 对取逆封闭(对所有 $x\\in X$ 有 $x^{-1}\\in X$)当且仅当取逆置换轨道,即每个轨道 $O$ 的 $O^{-1}=\\{x^{-1}:x\\in O\\}$ 仍是轨道。(ii) 取逆封闭并不蕴含每个 $x\\in X$ 都与 $x^{-1}$ 在 $H$ 中共轭(反例:$X=H=C_3$)。",
+      "title": "取逆封闭置换共轭轨道但不必固定它们"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-043252-4E84-InverseClosurePermutesConjugationOrbitsButNeedNotFixThem",
+  "review_scope": {
+    "boundary_cases": "Includes $X$ containing central elements (singleton orbits), as in the $C_3$ witness.",
+    "correspondence": {
+      "conclusion": "(i) the equivalence; (ii) the refutation of the orbitwise claim (witness $X=H=C_3$).",
+      "correspondence": "Part (i) encodes 'inversion permutes the conjugation orbits' as 'the image of each orbit under g ↦ g⁻¹ is again an orbit of some y ∈ X'. Because inversion is an involution, this is the same as permuting Ω, and the equivalence with inverse-closure (∀ x ∈ X, x⁻¹ ∈ X) is exactly the corollary's claim in the same setting. Part (ii) negates the universal implication from inverse-closure to 'every x is H-conjugate to x⁻¹'. That is precisely the statement that Ta's orbitwise assertion does not follow from inverse-closure alone, which is also equivalent to 'need not fix each orbit'. The witness X=H=C₃ satisfies all hypotheses, so the statement is not vacuous.",
+      "definitions": "Conjugation subquandle: as in the setting of §1, $X$ a nonempty finite subset of a finite group $G$ closed under conjugation by $H=\\langle X\\rangle$. Conjugation orbits are the $H$-conjugation orbits in $X$. Inverse-closed: $x^{-1}\\in X$ for all $x\\in X$. Inversion permutes the orbits: for every orbit $O$, $O^{-1}$ is again an orbit (in $X$).",
+      "hypotheses": "$X$ nonempty and closed under $H$-conjugation, $G$ finite.",
+      "reviewer": "site-review-xQXypG-DtFlzE6p2yNjvXAWVL5mhlEb6k3DesyVMLTw",
+      "scope": "Original curated target direct-c90fffc66e336f2ec72fbabb / written-result only. Source classification and authors retained. No formal proof or new authorship is asserted.",
+      "source_statement": "Let $X$ be a nonempty subset of a finite group $G$, closed under conjugation by $H=\\langle X\\rangle$, and let orbits mean $H$-conjugation orbits in $X$. (i) $X$ is inverse-closed ($x^{-1}\\in X$ for all $x\\in X$) if and only if inversion permutes the orbits, i.e. $O^{-1}=\\{x^{-1}:x\\in O\\}$ is again an orbit for each orbit $O$. (ii) Inverse-closure does not imply that every $x\\in X$ is $H$-conjugate to $x^{-1}$ (witness: $X=H=C_3$)."
+    },
+    "dependencies": "Only $(hxh^{-1})^{-1}=hx^{-1}h^{-1}$.",
+    "domains": "$G$ finite group, $X\\subseteq G$.",
+    "nonvacuity": "The $C_3$ example in the proof satisfies all hypotheses; $X=\\{\\pm i,\\pm j\\}$ is another instance of (i).",
+    "preparer": "site-publication-f8bdd9a59099a731662a7a9cbc94bf2912b1e0ce",
+    "reviewer": "site-review-xQXypG-DtFlzE6p2yNjvXAWVL5mhlEb6k3DesyVMLTw",
+    "source_sha256": "d54d25121a7e29e3656e2c1d84f7e254ed42a28d90e8e98ed24eea0ce72f396b",
+    "target_digest": "084e12568e2bf81851b1b5bcb810dce0c0e341a603c21e384d382f73899b14f0"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Haobo Ma",
+      "Wenlin Zhang"
+    ],
+    "locator": "Manuscript lines 156–160",
+    "path": "README.md",
+    "prior_credit": "Haobo Ma and Wenlin Zhang, correcting Ta's Remark 2.14 (arXiv:2505.08090v5).",
+    "revision": "f8bdd9a59099a731662a7a9cbc94bf2912b1e0ce",
+    "sha256": "d54d25121a7e29e3656e2c1d84f7e254ed42a28d90e8e98ed24eea0ce72f396b"
+  },
+  "source_digest": "d54d25121a7e29e3656e2c1d84f7e254ed42a28d90e8e98ed24eea0ce72f396b",
+  "sources": {
+    "README.md": {
+      "sha256": "d54d25121a7e29e3656e2c1d84f7e254ed42a28d90e8e98ed24eea0ce72f396b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- Setting of note.tex §1: `X` is closed under conjugation by `H = ⟨X⟩`. -/\ndef wpConjClosed {G : Type} [Group G] (X : Set G) : Prop :=\n  ∀ h ∈ Subgroup.closure X, ∀ x ∈ X, h * x * h⁻¹ ∈ X\n\n/-- The `H`-conjugation orbit of `x` inside `X`. -/\ndef wpOrb {G : Type} [Group G] (X : Set G) (x : G) : Set G :=\n  {y | y ∈ X ∧ ∃ h ∈ Subgroup.closure X, y = h * x * h⁻¹}\n\n/-- Corollary 3 (note.tex `cor:inverseclosure`): a conjugation subquandle is\ninverse-closed iff inversion maps each conjugation orbit onto a conjugation\norbit; and inverse-closure does not force every `x ∈ X` to be `H`-conjugate\nto `x⁻¹` (correcting the orbitwise assertion of Ta's Remark 2.14). -/\ndef wishpool_target_prop : Prop :=\n  (∀ (G : Type) [Group G] [Finite G] (X : Set G),\n      X.Nonempty → wpConjClosed X →\n        ((∀ x ∈ X, x⁻¹ ∈ X) ↔\n          ∀ x ∈ X, ∃ y ∈ X, (fun g => g⁻¹) '' wpOrb X x = wpOrb X y)) ∧\n  ¬ (∀ (G : Type) [Group G] [Finite G] (X : Set G),\n      X.Nonempty → wpConjClosed X → (∀ x ∈ X, x⁻¹ ∈ X) →\n        ∀ x ∈ X, ∃ h ∈ Subgroup.closure X, x⁻¹ = h * x * h⁻¹)\n",
+    "state": "preparing",
+    "target_digest": "084e12568e2bf81851b1b5bcb810dce0c0e341a603c21e384d382f73899b14f0"
+  },
+  "target_id": "proposition"
+}

@@ -24,6 +24,30 @@
           "value": "Ta 的注 2.14(v5,第 6 页)断言该子集中每个元素都与其逆元共轭。在判别准则的取等情形中取逆固定每个轨道,因此需要把它与单纯的取逆封闭区分开。\n\n(i) 只用到一个事实:一个元素经某个群元共轭后再取逆,等于该元素的逆元经同一群元共轭,故取逆把轨道映为轨道。在 3 阶循环群中元素都是中心元,每个轨道是单点,与自身逆元不同的元素不与其逆元共轭,但 3 阶循环群对取逆封闭。"
         }
       },
+      "review": {
+        "boundary_cases": "Includes $X$ containing central elements (singleton orbits), as in the $C_3$ witness.",
+        "correspondence": {
+          "conclusion": "(i) the equivalence; (ii) the refutation of the orbitwise claim (witness $X=H=C_3$).",
+          "correspondence": "Part (i) encodes 'inversion permutes the conjugation orbits' as 'the image of each orbit under g ↦ g⁻¹ is again an orbit of some y ∈ X'. Because inversion is an involution, this is the same as permuting Ω, and the equivalence with inverse-closure (∀ x ∈ X, x⁻¹ ∈ X) is exactly the corollary's claim in the same setting. Part (ii) negates the universal implication from inverse-closure to 'every x is H-conjugate to x⁻¹'. That is precisely the statement that Ta's orbitwise assertion does not follow from inverse-closure alone, which is also equivalent to 'need not fix each orbit'. The witness X=H=C₃ satisfies all hypotheses, so the statement is not vacuous.",
+          "definitions": "Conjugation subquandle: as in the setting of §1, $X$ a nonempty finite subset of a finite group $G$ closed under conjugation by $H=\\langle X\\rangle$. Conjugation orbits are the $H$-conjugation orbits in $X$. Inverse-closed: $x^{-1}\\in X$ for all $x\\in X$. Inversion permutes the orbits: for every orbit $O$, $O^{-1}$ is again an orbit (in $X$).",
+          "hypotheses": "$X$ nonempty and closed under $H$-conjugation, $G$ finite.",
+          "reviewer": "site-review-xQXypG-DtFlzE6p2yNjvXAWVL5mhlEb6k3DesyVMLTw",
+          "scope": "Original curated target direct-c90fffc66e336f2ec72fbabb / written-result only. Source classification and authors retained. No formal proof or new authorship is asserted.",
+          "source_statement": "Let $X$ be a nonempty subset of a finite group $G$, closed under conjugation by $H=\\langle X\\rangle$, and let orbits mean $H$-conjugation orbits in $X$. (i) $X$ is inverse-closed ($x^{-1}\\in X$ for all $x\\in X$) if and only if inversion permutes the orbits, i.e. $O^{-1}=\\{x^{-1}:x\\in O\\}$ is again an orbit for each orbit $O$. (ii) Inverse-closure does not imply that every $x\\in X$ is $H$-conjugate to $x^{-1}$ (witness: $X=H=C_3$)."
+        },
+        "dependencies": "Only $(hxh^{-1})^{-1}=hx^{-1}h^{-1}$.",
+        "domains": "$G$ finite group, $X\\subseteq G$.",
+        "evidence": {
+          "audit_sha256": "e7bac977056d3fa80342d1b56deebd6e2b4d2d26ace367da6009f7c04203306d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f2edeff5cb5b6f1f247ee9c306500625ce60d5ca9b2615d36d874e7d98052c30"
+        },
+        "nonvacuity": "The $C_3$ example in the proof satisfies all hypotheses; $X=\\{\\pm i,\\pm j\\}$ is another instance of (i).",
+        "preparer": "site-publication-f8bdd9a59099a731662a7a9cbc94bf2912b1e0ce",
+        "reviewer": "site-review-xQXypG-DtFlzE6p2yNjvXAWVL5mhlEb6k3DesyVMLTw",
+        "source_sha256": "d54d25121a7e29e3656e2c1d84f7e254ed42a28d90e8e98ed24eea0ce72f396b",
+        "target_digest": "084e12568e2bf81851b1b5bcb810dce0c0e341a603c21e384d382f73899b14f0"
+      },
       "source": {
         "authors": [
           "Haobo Ma",
@@ -35,7 +59,7 @@
         "revision": "f8bdd9a59099a731662a7a9cbc94bf2912b1e0ce",
         "sha256": "d54d25121a7e29e3656e2c1d84f7e254ed42a28d90e8e98ed24eea0ce72f396b"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "084e12568e2bf81851b1b5bcb810dce0c0e341a603c21e384d382f73899b14f0"
     }
   }
